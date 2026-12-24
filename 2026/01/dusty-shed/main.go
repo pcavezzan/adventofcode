@@ -51,7 +51,11 @@ func main() {
 		distinctIDS = append(distinctIDS, id)
 	}
 	sortByCounterDesc(distinctIDS, idsCounter)
+	fmt.Println("=== PART ONE ===")
 	fmt.Println(distinctIDS[0] * distinctIDS[1] * distinctIDS[2])
+	fmt.Println("=== PART TWO ===")
+	length := len(distinctIDS)
+	fmt.Println(distinctIDS[length-3] * distinctIDS[length-2] * distinctIDS[length-1])
 }
 
 func openPuzzleFromFile(filePath string) ([]int, error) {
