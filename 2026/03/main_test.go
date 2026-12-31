@@ -71,9 +71,10 @@ func Test_parseGrid(t *testing.T) {
 		forest string
 	}
 	tests := []struct {
-		name string
-		args args
-		want Grid
+		name    string
+		args    args
+		want    Grid
+		wantErr bool
 	}{
 		{
 			name: "should return basic forest",
@@ -113,13 +114,107 @@ func Test_parseGrid(t *testing.T) {
 				},
 			},
 		},
+		{
+			name: "should return error when more columns than rows",
+			args: args{
+				forest: `.#...#
+......
+......
+.#...#
+......`,
+			},
+			wantErr: true,
+		},
+		{
+			name: "should return error when more rows than columns",
+			args: args{
+				forest: `.#..#
+.....
+.....
+.#..#
+.....
+.....`,
+			},
+			wantErr: true,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			if got := parseGrid([]byte(tt.args.forest)); !reflect.DeepEqual(got, tt.want) {
+			got, err := parseGrid([]byte(tt.args.forest))
+			if tt.wantErr && err == nil {
+				t.Fatalf("expected error but none")
+			}
+
+			if !tt.wantErr && err != nil {
+				t.Fatalf("expected no error but got: %v", err)
+			}
+
+			if !reflect.DeepEqual(got, tt.want) {
 				t.Errorf("parseGrid() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestGrid_SquareCount(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		grid Grid
+		want int
+	}{
+		{
+			name: "should return the coiner 5x5",
+			grid: Grid{
+				points: [][]Point{
+					{tree, ground, ground, ground, tree},
+					{ground, ground, ground, ground, ground},
+					{ground, ground, ground, ground, ground},
+					{ground, ground, ground, ground, ground},
+					{tree, ground, ground, ground, tree},
+				},
+			},
+			want: 1,
+		},
+		{
+			name: "should return the inner 4x4",
+			grid: Grid{
+				points: [][]Point{
+					{ground, tree, ground, ground, tree},
+					{ground, ground, ground, ground, ground},
+					{ground, ground, ground, ground, ground},
+					{ground, tree, ground, ground, tree},
+					{ground, ground, ground, ground, ground},
+				},
+			},
+			want: 1,
+		},
+		{
+			name: "should return the inner 2x2",
+			grid: Grid{
+				points: [][]Point{
+					{ground, ground, ground, ground, ground},
+					{ground, ground, ground, ground, ground},
+					{ground, tree, tree, ground, ground},
+					{ground, tree, tree, ground, ground},
+					{ground, ground, ground, ground, ground},
+				},
+			},
+			want: 1,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			got := tt.grid.SquareCount()
+
+			if got != tt.want {
+				t.Errorf("SquareCount() = %v, want %v", got, tt.want)
 			}
 		})
 	}
