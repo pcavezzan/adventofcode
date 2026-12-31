@@ -205,6 +205,19 @@ func TestGrid_SquareCount(t *testing.T) {
 			},
 			want: 1,
 		},
+		{
+			name: "should return the inner 4x4 among multiple random trees",
+			grid: Grid{
+				points: [][]Point{
+					{tree, ground, tree, tree, tree},
+					{ground, tree, tree, ground, tree},
+					{tree, tree, ground, tree, tree},
+					{ground, tree, ground, tree, ground},
+					{ground, tree, tree, ground, tree},
+				},
+			},
+			want: 1,
+		},
 	}
 
 	for _, tt := range tests {
