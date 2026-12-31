@@ -92,20 +92,26 @@ func (g Grid) squareDetectedFrom(row int, column int) int {
 	limit := g.length()
 	counter := 0
 	nextTreeX := -1
-	for i := column + 1; i < limit; i++ {
-		if g.points[row][i] == tree {
-			nextTreeX = i
-			break
+	nextVisit := column + 1
+	for nextVisit < limit-1 {
+		for i := nextVisit; i < limit; i++ {
+			nextVisit = i + 1
+			if g.points[row][i] == tree {
+				nextTreeX = i
+				break
+			}
 		}
-	}
 
-	if nextTreeX == -1 {
-		return 0
-	}
+		if nextTreeX == -1 {
+			return counter
+		}
 
-	distance := nextTreeX - column
-	if row+distance < limit && g.points[row+distance][column] == tree && g.points[row+distance][column+distance] == tree {
-		counter++
+		distance := nextTreeX - column
+		if row+distance < limit && g.points[row+distance][column] == tree && g.points[row+distance][column+distance] == tree {
+			counter++
+			nextTreeX = -1
+		}
+
 	}
 
 	return counter
