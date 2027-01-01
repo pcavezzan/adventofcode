@@ -218,6 +218,70 @@ func TestGrid_SquareCount(t *testing.T) {
 			},
 			want: 1,
 		},
+		{
+			name: "should return two squares - outer and center",
+			grid: Grid{
+				points: [][]Point{
+					{tree, ground, ground, tree},
+					{ground, tree, tree, ground},
+					{ground, tree, tree, ground},
+					{tree, ground, ground, tree},
+				},
+			},
+			want: 2,
+		},
+		{
+			name: "should return two squares - outer and left bottom corner",
+			grid: Grid{
+				points: [][]Point{
+					{tree, ground, ground, ground, tree},
+					{ground, ground, ground, ground, ground},
+					{ground, ground, tree, ground, tree},
+					{ground, ground, ground, ground, ground},
+					{tree, ground, tree, ground, tree},
+				},
+			},
+			want: 2,
+		},
+		{
+			name: "should return two squares - smallest ones",
+			grid: Grid{
+				points: [][]Point{
+					{ground, tree, tree, ground, ground},
+					{ground, tree, tree, ground, tree},
+					{ground, ground, ground, ground, tree},
+					{tree, ground, tree, tree, ground},
+					{ground, ground, tree, tree, ground},
+				},
+			},
+			want: 2,
+		},
+		{
+			name: "should return five squares",
+			grid: Grid{
+				points: [][]Point{
+					{tree, ground, tree, ground, tree},
+					{ground, ground, ground, ground, ground},
+					{tree, ground, tree, ground, tree},
+					{ground, ground, ground, ground, ground},
+					{tree, ground, tree, ground, tree},
+				},
+			},
+			want: 5,
+		},
+		{
+			name: "should return five squares",
+			grid: Grid{
+				points: [][]Point{
+					{tree, tree, tree, tree, tree},
+					{tree, tree, tree, tree, tree},
+					{tree, tree, tree, tree, tree},
+					{tree, tree, tree, tree, tree},
+					{tree, tree, tree, tree, tree},
+				},
+			},
+			want: 30,
+		},
 	}
 
 	for _, tt := range tests {
