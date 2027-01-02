@@ -149,7 +149,6 @@ func main() {
 }
 
 func countSquares(forest []byte) (int, error) {
-	fmt.Println(string(forest))
 	g, err := parseGrid(forest)
 	if err != nil {
 		return 0, err
