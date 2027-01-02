@@ -89,12 +89,12 @@ func (g Grid) walk(apply func(r, c int, p Point) bool) bool {
 }
 
 func (g Grid) squareDetectedFrom(row int, column int) int {
-	limit := g.length()
+	limit := g.length() - 1
 	counter := 0
 	nextTreeX := -1
 	nextVisit := column + 1
-	for nextVisit < limit-1 {
-		for i := nextVisit; i < limit; i++ {
+	for nextVisit < limit {
+		for i := nextVisit; i <= limit; i++ {
 			nextVisit = i + 1
 			if g.points[row][i] == tree {
 				nextTreeX = i
@@ -107,7 +107,7 @@ func (g Grid) squareDetectedFrom(row int, column int) int {
 		}
 
 		distance := nextTreeX - column
-		if row+distance < limit && g.points[row+distance][column] == tree && g.points[row+distance][column+distance] == tree {
+		if row+distance <= limit && g.points[row+distance][column] == tree && g.points[row+distance][column+distance] == tree {
 			counter++
 			nextTreeX = -1
 		}
